@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nitk-nest"
+version = "0.4.4"
+description = "Network Stack Tester (NeST) - WireGuard Integration"
+authors = [
+    { name="NITK Surathkal" }
+]
+dependencies = [
+    "numpy",
+    "tabulate",
+    "jsonpickle",
+    "matplotlib",
+]
+requires-python = ">=3.8"
+license = { text="GPL-2.0-only" }
+readme = "README.md"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nest*"]
