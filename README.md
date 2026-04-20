@@ -15,11 +15,37 @@ The implementation completely mirrors the standard two-layer NeST design pattern
 
 ## Testing & Verification
 
-Since macOS does not include Linux network namespaces or `libc` compatibility natively, NeST requires a Linux environment to run its test suite. 
+NeST relies on Linux network namespaces and the WireGuard kernel module/CLI tools. Depending on your operating system, there are different ways to run the tests.
 
-To run the unit tests directly inside a lightweight Docker container, execute:
+### 1. Native Linux (Kali Linux, Ubuntu, Debian)
+Since you are natively on a Linux kernel, you can run the test suite directly without Docker. Note: `sudo` is required to manipulate network namespaces.
+
 ```bash
-docker run --rm -v $(pwd):/workspace -w /workspace ubuntu:22.04 /bin/bash -c "apt-get update && apt-get install -y python3 python3-pip iproute2 wireguard-tools iputils-ping && pip3 install -r nest/requirements.txt && pip3 install pytest && python3 -m pytest tests/test_wireguard.py -v"
+# Install dependencies
+sudo apt-get update && sudo apt-get install -y python3 python3-pip iproute2 wireguard-tools iputils-ping
+pip3 install pytest
+
+# Run the tests
+sudo python3 -m pytest tests/test_wireguard.py -v
+```
+
+### 2. macOS & Generic Linux (via Docker)
+To run the unit tests inside a lightweight, isolated Docker container:
+
+```bash
+docker run --rm -v $(pwd):/workspace -w /workspace ubuntu:22.04 /bin/bash -c "apt-get update && apt-get install -y python3 python3-pip iproute2 wireguard-tools iputils-ping && pip3 install pytest && python3 -m pytest tests/test_wireguard.py -v"
+```
+
+### 3. Windows
+
+**Option A: Windows Subsystem for Linux (WSL 2)**
+Open your WSL 2 terminal (e.g., Ubuntu or Kali Linux from the Microsoft Store) and navigate to the project directory. You can use the Native Linux instructions (Option 1) above.
+
+**Option B: Docker Desktop with PowerShell**
+If you prefer running via Docker Desktop on Windows, use this command in PowerShell (note the `${PWD}` syntax):
+
+```powershell
+docker run --rm -v "${PWD}:/workspace" -w /workspace ubuntu:22.04 /bin/bash -c "apt-get update && apt-get install -y python3 python3-pip iproute2 wireguard-tools iputils-ping && pip3 install pytest && python3 -m pytest tests/test_wireguard.py -v"
 ```
 
 ## Examples Included
